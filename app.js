@@ -5,6 +5,7 @@ const path = require('path')
 const express = require('express')
 const mongoose = require('mongoose')
 const cors = require('cors')
+require('dotenv').config()
 
 // local module
 const rootDir = require('./utils/pathUtil')
@@ -29,8 +30,7 @@ app.use(pageNotFound)
 
 
 const PORT = 3000;
-const DB_URL = "mongodb+srv://sachinsehrawat:CjskBVgfeXVFmvs4@cluster007.me2texx.mongodb.net/todo";
-mongoose.connect(DB_URL).then(res => {
+mongoose.connect(process.env.DB_URL).then(res => {
   console.log("MongoDB connected");
   
   app.listen(PORT, () => {
