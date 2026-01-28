@@ -1,5 +1,5 @@
 const pageNotFound = (req, res, next) => {
-  res.status(404).json({message: "404 Page Not Found"})
+  res.status(404).json({message: "go to /api/todos route for items data"})
 }
 
 module.exports = pageNotFound
